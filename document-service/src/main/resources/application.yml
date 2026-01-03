@@ -1,0 +1,55 @@
+server:
+  port: 8084
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+      enabled: true
+  tomcat:
+    max-http-form-post-size: 50MB
+    max-swallow-size: 50MB
+
+spring:
+  application:
+    name: document-service
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  datasource:
+    url: jdbc:postgresql://localhost:5433/document_db
+    username: postgres
+    password: postgres123
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970337336763979244226452948404D6351655468576D5A7134743777217A25432A
+
+jina:
+  api:
+    key: your jina key
+    url: https://api.jina.ai/v1/embeddings
+
+perplexity:
+  api:
+    key: perplexity key
+    url: https://api.perplexity.ai/chat/completions
+    model: sonar
+
+document:
+  upload:
+    path: ./uploads
+  chunk:
+    size: 500
+    overlap: 50
+
+logging:
+  level:
+    com.financialrag.document: DEBUG

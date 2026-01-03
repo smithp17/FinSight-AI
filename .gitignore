@@ -1,0 +1,54 @@
+# Compiled files
+target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+.project
+.classpath
+.settings/
+
+# Node
+node_modules/
+dist/
+.npm
+.pnpm-debug.log*
+
+# Environment files - NEVER COMMIT THESE
+.env
+.env.local
+.env.*.local
+*.env
+application-local.yml
+application-secret.yml
+secrets.yml
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+build/
+out/
+
+# Temp files
+*.tmp
+*.temp
+
+# Maven
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Coverage
+coverage/
+*.lcov

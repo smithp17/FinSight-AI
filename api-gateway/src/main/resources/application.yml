@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+      routes:
+        # Auth Service Routes
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+
+        # Admin Routes
+        - id: admin-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/admin/**
+
+        # Stock Service Routes
+        - id: stock-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/stocks/**, /api/portfolios/**, /api/watchlists/**
+
+        # RAG Service Routes
+        - id: rag-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/rag/**
+
+        # Document Service Routes
+        - id: document-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/documents/**
+
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970337336763979244226452948404D6351655468576D5A7134743777217A25432A
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, gateway
+  endpoint:
+    gateway:
+      enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.financialrag.gateway: DEBUG
